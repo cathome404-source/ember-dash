@@ -176,6 +176,13 @@ function loseLife(world, sourceX, sourceY, reason) {
 function endGame(world, reason) {
   world.screen = 'over';
   world.gameOverReason = reason;
+  // Transient effects never tick on the 'over' screen (stepWorld only
+  // runs in 'play'), so anything alive at death would freeze forever
+  // over the game-over panel. Clear them: the panel itself shows the
+  // death line, and the death burst must not leave frozen red dots.
+  world.fx.texts.length = 0;
+  world.fx.particles.length = 0;
+  world.fx.trails.length = 0;
   addLifeBonus(world.combo, Math.max(0, world.lives));
   const finalScore = world.combo.score;
   if (finalScore > world.best) world.best = finalScore;
